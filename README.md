@@ -2,7 +2,7 @@
 
 The web app of the time in / time out (DTR) system for the Boncales businesses. It records duty hours only; it does not compute pay.
 
-> **Status:** starting point. One placeholder page. The features and design come after the requirements.
+> **Status:** in progress. Ready: the sign-in page. Next: employees, sites and their QR codes.
 
 ## Tech stack
 
