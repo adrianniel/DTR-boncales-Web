@@ -1,0 +1,319 @@
+/* First screen */
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 8px 24px 0;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.home-clock {
+  position: absolute;
+  top: 176px;
+  left: max(58px, calc(50% - 137px));
+  width: 500px;
+  height: 500px;
+}
+
+.home-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.home-greeting {
+  position: relative;
+  flex-grow: 1;
+  margin-top: 14px;
+}
+
+.home-greeting h1 {
+  font-size: 46px;
+}
+
+.home-greeting p {
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+.home-actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 -24px;
+  padding: 22px 24px max(24px, env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+  background: #fff;
+}
+
+.home-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.home-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.nudge {
+  display: flex;
+  animation: nudge 2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(6px);
+  }
+}
+
+/* The steps after a button: one phone-wide column on every screen size */
+.step {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.step-inner {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 8px 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.step.teal,
+.step.orange {
+  color: #fff;
+  background: var(--teal);
+}
+
+.step.orange {
+  background: var(--alert);
+}
+
+.step-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.step-action.in {
+  color: var(--teal);
+}
+
+.step-action.out {
+  color: var(--alert);
+}
+
+.step.teal .step-action,
+.step.orange .step-action {
+  color: #fff;
+}
+
+.fact-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+/* Camera */
+.camera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 48dvh);
+  min-width: 260px;
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+.camera > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.camera-window {
+  width: 83%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0b1d20;
+}
+
+.camera-window video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-help {
+  min-height: 3em;
+}
+
+/* ID number */
+.id-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.id-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 50px));
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.id-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.id-box.current {
+  border: 3px solid var(--teal);
+}
+
+.id-boxes.wrong .id-box {
+  border: 3px solid var(--alert);
+  color: var(--alert);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(52px, 8dvh, 62px);
+  border: 0;
+  border-radius: 16px;
+  background: var(--ground);
+  font-size: 27px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.keypad button:active {
+  background: var(--selected);
+}
+
+.keypad .erase {
+  grid-column: 3;
+  background: none;
+}
+
+.keypad .zero {
+  grid-column: 2;
+}
+
+/* A screen with one big round icon */
+.round-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  color: var(--teal);
+  background: var(--selected);
+}
+
+.round-icon.big {
+  width: min(230px, 28dvh);
+  height: min(230px, 28dvh);
+  margin: auto;
+  color: var(--alert);
+  background: var(--alert-tint);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lead {
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+@media (min-width: 900px) {
+  .home {
+    justify-content: center;
+    padding: 24px var(--page-side) 48px;
+  }
+
+  .home-clock {
+    top: -52px;
+    left: max(600px, 47vw);
+    width: 900px;
+    height: 900px;
+  }
+
+  .home-top {
+    position: absolute;
+    top: 24px;
+  }
+
+  .home-greeting {
+    flex-grow: 0;
+    margin: 0;
+  }
+
+  .home-greeting h1 {
+    font-size: 72px;
+  }
+
+  .home-greeting p {
+    margin-top: 14px;
+    font-size: 22px;
+  }
+
+  .home-actions {
+    width: 400px;
+    margin: 30px 0 0;
+    padding: 0;
+    background: none;
+  }
+}
