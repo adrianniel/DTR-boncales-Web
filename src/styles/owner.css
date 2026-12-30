@@ -1,0 +1,337 @@
+.owner {
+  min-height: 100dvh;
+  padding-bottom: 36px;
+}
+
+.owner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 14px var(--page-side);
+}
+
+.owner-logo {
+  text-decoration: none;
+}
+
+.owner-nav {
+  display: flex;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.owner-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.owner-nav a:hover {
+  background: var(--ground);
+}
+
+.owner-nav a[aria-current='page'] {
+  background: var(--selected);
+}
+
+.owner-nav svg,
+.owner-nav .only-on-phone {
+  display: none;
+}
+
+.owner-page {
+  padding: 0 var(--page-side);
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 22px 0;
+}
+
+.page-head > :first-child {
+  flex: 1 1 320px;
+}
+
+.page-head h1 {
+  font-size: 48px;
+}
+
+.page-head .muted {
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* A list with a form beside it */
+.with-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 56px;
+}
+
+.with-panel > :first-child {
+  flex: 2 1 460px;
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--ground);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row > strong,
+.row-name strong {
+  font-size: 19px;
+}
+
+.row-name > * {
+  display: block;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 30px 0 12px;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+/* The orange bar: something waits for the owner */
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  margin-bottom: 16px;
+  padding: 12px 20px 12px 24px;
+  border-radius: 20px;
+  color: var(--alert);
+  background: var(--alert-tint);
+  text-decoration: none;
+}
+
+a.notice:hover strong {
+  text-decoration: underline;
+}
+
+.notice strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* Who is on duty, on a line of hours */
+.board {
+  margin-top: 26px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.board-hours {
+  border: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.board-hours > div {
+  position: relative;
+  height: 24px;
+}
+
+.board-hours span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.board-hours span:first-child {
+  transform: none;
+}
+
+.board-hours span:last-child {
+  transform: translateX(-100%);
+}
+
+.board-site {
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.board-people {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board-people > p {
+  line-height: 40px;
+}
+
+.board-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: min(100%, 260px);
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 2px solid var(--teal);
+  border-radius: 12px;
+  color: #fff;
+  background: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.board-bar span {
+  font-weight: 500;
+}
+
+.board-bar.warn {
+  border-color: var(--alert);
+  color: var(--alert);
+  background: var(--alert-tint);
+}
+
+.head-clock {
+  width: 112px;
+  height: 112px;
+}
+
+@media (max-width: 760px) {
+  .owner {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .owner-top {
+    justify-content: space-between;
+    padding: 8px var(--page-side);
+  }
+
+  .owner-nav {
+    position: fixed;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .owner-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .owner-nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .owner-nav svg,
+  .owner-nav .only-on-phone {
+    display: flex;
+  }
+
+  .owner-nav .not-on-phone {
+    display: none;
+  }
+
+  .page-head {
+    padding: 10px 0 18px;
+  }
+
+  .page-head h1 {
+    font-size: 34px;
+  }
+
+  .page-head .muted {
+    font-size: 17px;
+  }
+
+  .page-head:has(.head-clock) {
+    flex-wrap: nowrap;
+  }
+
+  .page-head:has(.head-clock) > :first-child {
+    flex-basis: 0;
+  }
+
+  .head-clock {
+    width: 84px;
+    height: 84px;
+  }
+
+  .panel {
+    margin: 0 calc(var(--page-side) * -1);
+    padding: 24px var(--page-side);
+    border-radius: 0;
+  }
+
+  .board-hours {
+    display: none;
+  }
+
+  .board-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .board-bar {
+    width: auto !important;
+    margin-left: 0 !important;
+  }
+}
