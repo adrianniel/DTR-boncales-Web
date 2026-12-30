@@ -1,0 +1,16 @@
+:root {
+  --teal: #0c5057;
+  --teal-soft: #0f5f67;
+  --ink: #083a40;
+  --muted: #4a6165;
+  --orange: #ff7a1f;
+  /* Time out, and anything that needs a look. */
+  --alert: #b5420a;
+  --alert-edge: #7a2a04;
+  --alert-tint: #ffeddf;
+  --ground: #f2f6f6;
+  --line: #d3dfdf;
+  --selected: #ddeaea;
+  --track: #e3ecec;
+  --page-side: clamp(20px, 5vw, 72px);
+}
