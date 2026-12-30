@@ -24,6 +24,10 @@
   border-top: 1px solid var(--line);
 }
 
+.table td:not(:first-child) {
+  white-space: nowrap;
+}
+
 .table .right {
   text-align: right;
 }
