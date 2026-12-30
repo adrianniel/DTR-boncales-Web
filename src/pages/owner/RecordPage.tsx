@@ -111,7 +111,7 @@ export function RecordPage() {
             </table>
           </div>
           {duties.data && list.length === 0 && <p>No records on these days.</p>}
-          <ChangeList changes={changes.data ?? []} />
+          {duties.data && <ChangeList changes={changes.data ?? []} duties={list} />}
         </div>
         {(chosen || editing === 'new') && (
           <DutyForm
