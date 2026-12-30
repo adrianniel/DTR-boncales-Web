@@ -120,6 +120,7 @@
 .hours-ring svg {
   position: absolute;
   inset: 0;
+  overflow: visible;
 }
 
 .hours-ring div {
