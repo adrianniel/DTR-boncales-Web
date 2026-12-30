@@ -1,0 +1,86 @@
+.poster {
+  position: relative;
+  width: 559px;
+  max-width: 100%;
+  min-height: 794px;
+  padding: 40px 44px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--teal);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.poster > :not(.poster-clock) {
+  position: relative;
+}
+
+.poster-clock {
+  position: absolute;
+  top: 560px;
+  left: 392px;
+  width: 400px;
+  height: 400px;
+}
+
+.poster h2 {
+  font-size: 50px;
+  line-height: 1.06;
+}
+
+.poster-lead {
+  margin-top: 8px;
+  font-size: 26px;
+}
+
+.poster-qr {
+  width: 372px;
+  max-width: 100%;
+  margin: 28px auto 24px;
+  padding: 30px;
+  border-radius: 30px;
+  background: #fff;
+}
+
+.poster-qr .qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poster ol {
+  max-width: 350px;
+  margin: 0;
+  padding-left: 26px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .owner {
+    padding: 0;
+  }
+
+  .owner-top,
+  .page-head {
+    display: none;
+  }
+
+  .owner-page {
+    padding: 0;
+  }
+
+  /* 559 pixels wide becomes a full A4 page. */
+  .poster {
+    width: 559px;
+    height: 789px;
+    min-height: 0;
+    zoom: 1.42;
+  }
+}
