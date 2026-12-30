@@ -12,7 +12,7 @@ const HELP: Record<Problem, string> = {
 
 /** The camera inside the clock face. Calls `onScan` with every QR code it reads. */
 export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; minor: string }) {
-  const video = useRef<HTMLVideoElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
   const report = useRef(onScan);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -22,9 +22,16 @@ export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; mi
   }, [onScan]);
 
   useEffect(() => {
-    if (!video.current) return;
+    if (!screen.current) return;
     let open = true;
-    const scanner = new QrScanner(video.current, (result) => report.current(result.data), {
+    // A new video each time: a closed scanner still clears its own video a moment later,
+    // and that would turn off the camera opened by Try again.
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('aria-label', 'Camera');
+    screen.current.append(video);
+    const scanner = new QrScanner(video, (result) => report.current(result.data), {
       preferredCamera: 'environment',
       maxScansPerSecond: 8,
       returnDetailedScanResult: true,
@@ -41,6 +48,7 @@ export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; mi
     return () => {
       open = false;
       scanner.destroy();
+      video.remove();
     };
   }, [attempt]);
 
@@ -50,9 +58,7 @@ export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; mi
         <svg aria-hidden="true" viewBox="0 0 400 400">
           <Ticks radius={197} minor={minor} />
         </svg>
-        <div className="camera-window">
-          <video ref={video} muted playsInline aria-label="Camera" />
-        </div>
+        <div className="camera-window" ref={screen} />
       </div>
       {problem ? (
         <div className="stack" role="alert">
