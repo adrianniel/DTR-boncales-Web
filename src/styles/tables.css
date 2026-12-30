@@ -67,6 +67,10 @@
   font-size: 16px;
 }
 
+.sub.alert-text {
+  color: var(--alert);
+}
+
 .cell-hours {
   display: inline-flex;
   flex-direction: column;
