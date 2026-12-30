@@ -143,3 +143,49 @@ input[type='time'].input {
 .tabs button[aria-pressed='true'] {
   background: var(--selected);
 }
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.option {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--selected);
+}
+
+.option input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+}
+
+.option strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+}
