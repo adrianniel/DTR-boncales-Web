@@ -317,3 +317,91 @@
     background: none;
   }
 }
+
+/* My duty hours */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 48px;
+}
+
+.my-total {
+  position: relative;
+  margin: 10px -24px 16px;
+  padding: 20px 24px 22px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--teal);
+  font-size: 18px;
+}
+
+.my-total > :not(svg) {
+  position: relative;
+}
+
+.my-total h1 {
+  margin: 4px 0;
+  font-size: 50px;
+}
+
+.my-clock {
+  position: absolute;
+  top: -60px;
+  right: -168px;
+  width: 300px;
+  height: 300px;
+}
+
+.my-days {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-day {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.my-date {
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.my-date strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.my-duty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.my-duty strong {
+  white-space: nowrap;
+}
+
+.my-site,
+.my-duty .alert-text {
+  display: block;
+  font-size: 16px;
+}
+
+@media (min-width: 480px) {
+  .my-total {
+    border-radius: 24px;
+  }
+}
