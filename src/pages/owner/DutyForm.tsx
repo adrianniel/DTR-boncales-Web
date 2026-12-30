@@ -48,7 +48,7 @@ export function DutyForm({
   }
 
   return (
-    <form className="panel" onSubmit={submit}>
+    <form className="form" onSubmit={submit}>
       <h2>{duty ? `Fix ${longDay(duty.workDate)}` : 'Add a missing day'}</h2>
       {duty?.scanIn && (
         <p className="muted">

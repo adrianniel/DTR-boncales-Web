@@ -11,6 +11,7 @@ import { ChangeList } from './ChangeList';
 import { DutyForm } from './DutyForm';
 import { needsOwner } from './needsOwner';
 import { PageHead } from './PageHead';
+import { Panel } from './Panel';
 
 const stateText = (duty: Duty) =>
   [
@@ -114,17 +115,18 @@ export function RecordPage() {
           {duties.data && <ChangeList changes={changes.data ?? []} duties={list} />}
         </div>
         {(chosen || editing === 'new') && (
-          <DutyForm
-            key={chosen?.id ?? 'new'}
-            accountId={Number(accountId)}
-            duty={chosen}
-            sites={(sites.data ?? []).filter((site) => site.isActive)}
-            onSaved={() => {
-              setEditing(null);
-              void duties.reload();
-              void changes.reload();
-            }}
-          />
+          <Panel key={chosen?.id ?? 'new'} show>
+            <DutyForm
+              accountId={Number(accountId)}
+              duty={chosen}
+              sites={(sites.data ?? []).filter((site) => site.isActive)}
+              onSaved={() => {
+                setEditing(null);
+                void duties.reload();
+                void changes.reload();
+              }}
+            />
+          </Panel>
         )}
       </div>
     </main>
