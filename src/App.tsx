@@ -18,7 +18,8 @@ export function App() {
         <Route path="/time-out" element={<PunchPage key="out" action="OUT" />} />
         <Route path="/ask" element={<AskPage />} />
         <Route element={<AccountLayout />}>
-          <Route path="/log-in" element={<LogInPage />} />
+          <Route path="/log-in" element={<LogInPage key="employee" role="EMPLOYEE" />} />
+          <Route path="/log-in/admin" element={<LogInPage key="admin" role="OWNER" />} />
           <Route element={<OnlyFor role="EMPLOYEE" />}>
             <Route path="/my-hours" element={<MyHoursPage />} />
           </Route>
