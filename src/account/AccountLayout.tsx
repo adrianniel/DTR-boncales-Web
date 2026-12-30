@@ -29,24 +29,31 @@ export function AccountLayout() {
 
   if (state.status === 'loading') {
     return (
-      <main className="page">
-        <p role="status">Loading…</p>
+      <main className="step">
+        <p className="step-inner" role="status">
+          Loading…
+        </p>
       </main>
     );
   }
   if (state.status === 'failed') {
     return (
-      <main className="page">
-        <p role="alert">Cannot reach the server. Check your internet, then try again.</p>
-        <button
-          type="button"
-          onClick={() => {
-            setState({ status: 'loading' });
-            load();
-          }}
-        >
-          Try again
-        </button>
+      <main className="step">
+        <div className="step-inner stack">
+          <p className="error" role="alert">
+            Cannot reach the server. Check your internet, then try again.
+          </p>
+          <button
+            type="button"
+            className="button wide"
+            onClick={() => {
+              setState({ status: 'loading' });
+              load();
+            }}
+          >
+            Try again
+          </button>
+        </div>
       </main>
     );
   }
