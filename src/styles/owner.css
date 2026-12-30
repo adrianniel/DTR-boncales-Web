@@ -217,7 +217,7 @@ a.notice:hover strong {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-width: min(100%, 260px);
+  min-width: min(100%, 360px);
   min-height: 40px;
   padding: 4px 14px;
   border: 2px solid var(--teal);

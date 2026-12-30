@@ -47,7 +47,7 @@ export function DutyBoard({ board }: { board: Board }) {
                 to={`/owner/hours/${person.accountId}`}
                 className={`board-bar ${person.sharedPhone ? 'warn' : ''}`}
                 style={{
-                  marginLeft: `min(${place(person.inMinute)}%, 100% - 260px)`,
+                  marginLeft: `min(${place(person.inMinute)}%, 100% - 360px)`,
                   width: `${place(board.minute) - place(person.inMinute)}%`,
                 }}
               >
