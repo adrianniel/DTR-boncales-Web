@@ -62,7 +62,7 @@ export function TimedInResult({
           }
         : { icon: 'check' as const, title: 'On time', detail: `Your work starts at ${start}` },
     { icon: 'wifi' as const, title: 'Store WiFi connected', detail: result.site },
-  ].filter((fact) => fact !== null && fact !== false);
+  ].filter((fact) => fact !== null && typeof fact === 'object');
 
   return (
     <main className="step teal">
