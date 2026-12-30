@@ -16,7 +16,7 @@ export function ChangeList({ changes, duties }: { changes: DutyChange[]; duties:
       <h2 className="section-title">What was changed</h2>
       {changes.map((change) => (
         <div key={change.id} className="row">
-          <strong style={{ flex: '0 1 220px' }}>
+          <strong style={{ flex: '0 1 250px' }}>
             {longDay(dayOf.get(change.dutyId) ?? change.changedAt)}
           </strong>
           <div className="row-name">
