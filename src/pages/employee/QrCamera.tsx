@@ -10,6 +10,19 @@ const HELP: Record<Problem, string> = {
   NO_CAMERA: 'The camera did not open. Close other apps that use the camera, then press Try again.',
 };
 
+/** Read everything the round window shows, so a QR code held close still works. */
+function visibleSquare(video: HTMLVideoElement) {
+  const size = Math.min(video.videoWidth, video.videoHeight);
+  return {
+    x: Math.round((video.videoWidth - size) / 2),
+    y: Math.round((video.videoHeight - size) / 2),
+    width: size,
+    height: size,
+    downScaledWidth: 600,
+    downScaledHeight: 600,
+  };
+}
+
 /** The camera inside the clock face. Calls `onScan` with every QR code it reads. */
 export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; minor: string }) {
   const screen = useRef<HTMLDivElement>(null);
@@ -34,6 +47,7 @@ export function QrCamera({ onScan, minor }: { onScan: (text: string) => void; mi
     const scanner = new QrScanner(video, (result) => report.current(result.data), {
       preferredCamera: 'environment',
       maxScansPerSecond: 8,
+      calculateScanRegion: visibleSquare,
       returnDetailedScanResult: true,
       onDecodeError: () => undefined,
     });
