@@ -1,47 +1,34 @@
-import { useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import { AccountLayout } from './account/AccountLayout';
-import { SignedInPage } from './pages/SignedInPage';
-import { SignInPage } from './pages/SignInPage';
-import { apiRequest } from './services/apiClient';
-import type { HealthResponse } from './types/api';
+import { OnlyFor } from './account/OnlyFor';
+import { AskPage } from './pages/employee/AskPage';
+import { HomePage } from './pages/employee/HomePage';
+import { LogInPage } from './pages/employee/LogInPage';
+import { MyHoursPage } from './pages/employee/MyHoursPage';
+import { PunchPage } from './pages/employee/PunchPage';
 
-/** Placeholder until the QR scanner is built: shows that the web, API and database are linked. */
-function StartPage() {
-  const [status, setStatus] = useState('Checking the server…');
-
-  useEffect(() => {
-    apiRequest<HealthResponse>('/health')
-      .then((health) =>
-        setStatus(
-          health.database === 'connected'
-            ? 'Server and database connected.'
-            : 'Server connected. Database not set up yet.',
-        ),
-      )
-      .catch(() => setStatus('Server not running.'));
-  }, []);
-
-  return (
-    <main className="page">
-      <h1>DTR Boncales</h1>
-      <p role="status">{status}</p>
-      <p>
-        <Link to="/sign-in">Sign in to see your records</Link>
-      </p>
-    </main>
-  );
-}
+const OwnerRoutes = lazy(() => import('./pages/owner/OwnerRoutes'));
 
 export function App() {
   return (
-    <Routes>
-      <Route element={<AccountLayout />}>
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/records" element={<SignedInPage role="EMPLOYEE" title="My records" />} />
-        <Route path="/owner" element={<SignedInPage role="OWNER" title="Owner" />} />
-      </Route>
-      <Route path="*" element={<StartPage />} />
-    </Routes>
+    <Suspense fallback={<p role="status">Loading…</p>}>
+      <Routes>
+        <Route path="/time-in" element={<PunchPage key="in" action="IN" />} />
+        <Route path="/time-out" element={<PunchPage key="out" action="OUT" />} />
+        <Route path="/ask" element={<AskPage />} />
+        <Route element={<AccountLayout />}>
+          <Route path="/log-in" element={<LogInPage />} />
+          <Route element={<OnlyFor role="EMPLOYEE" />}>
+            <Route path="/my-hours" element={<MyHoursPage />} />
+          </Route>
+          <Route element={<OnlyFor role="OWNER" />}>
+            <Route path="/owner/*" element={<OwnerRoutes />} />
+          </Route>
+        </Route>
+        {/* Also /s/..., the address inside the printed QR codes. */}
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </Suspense>
   );
 }
