@@ -61,7 +61,7 @@ export function TimedInResult({
             action: askToFix(today),
           }
         : { icon: 'check' as const, title: 'On time', detail: `Your work starts at ${start}` },
-    { icon: 'wifi' as const, title: 'Store WiFi connected', detail: result.site },
+    { icon: 'wifi' as const, title: 'WiFi connected', detail: result.site },
   ].filter((fact) => fact !== null && typeof fact === 'object');
 
   return (

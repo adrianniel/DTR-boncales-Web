@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { AskPrefill } from '../../types/attendance';
 import { Icon } from '../../ui/Icon';
 
-/** Refused by the server: the phone is not on the store WiFi, or the store has none set. */
+/** Refused by the server: the phone is not on the work WiFi, or the business has none set. */
 export function WifiStep({
   site,
   notSet,
@@ -26,12 +26,12 @@ export function WifiStep({
           {site}
         </p>
         <h1 style={{ marginTop: 14 }}>
-          {notSet ? 'This store is not ready yet' : 'Connect to the store WiFi'}
+          {notSet ? 'This business is not ready yet' : 'Connect to the work WiFi'}
         </h1>
         <p className="lead" role="alert">
           {notSet
-            ? 'The owner has not set the store WiFi. Tell the owner, then try again.'
-            : 'Time in and time out work only on the store WiFi. Connect to it, then try again.'}
+            ? 'The owner has not set the WiFi here. Tell the owner, then try again.'
+            : 'Time in and time out work only on the WiFi at work. Connect to it, then try again.'}
         </p>
         <span className="round-icon big">
           <Icon name="wifi" size={120} weight={1.9} />
@@ -41,7 +41,7 @@ export function WifiStep({
             {busy ? 'Checking…' : 'Try again'}
           </button>
           <p className="muted" style={{ textAlign: 'center' }}>
-            Brownout or no internet in the store?
+            Brownout or no internet at work?
           </p>
           <Link className="button plain wide" to="/ask" state={{ from: '/' } satisfies AskPrefill}>
             Ask to fix my time

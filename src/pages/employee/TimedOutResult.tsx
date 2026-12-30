@@ -16,7 +16,7 @@ export function TimedOutResult({ result, onUndone }: { result: TimedOut; onUndon
       ? [['Overtime, waits for the owner', hoursText(result.waitingMinutes)]]
       : []),
     ...(result.sharedPhone ? [['Shared phone', 'The owner checks it first']] : []),
-    ['Store WiFi', 'Connected'],
+    ['WiFi', 'Connected'],
   ];
   return (
     <main className="step">

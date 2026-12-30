@@ -19,7 +19,7 @@ const TEXT: Record<Role, { title: string; intro: string; note: string }> = {
   EMPLOYEE: {
     title: 'See your duty hours',
     intro: 'Use your ID number and the password the owner gave you.',
-    note: 'You can see your hours anywhere, even at home. The store WiFi is only for time in and time out.',
+    note: 'You can see your hours anywhere, even at home. The work WiFi is only for time in and time out.',
   },
   OWNER: {
     title: 'Admin log in',

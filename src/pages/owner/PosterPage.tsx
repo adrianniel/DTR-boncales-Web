@@ -46,7 +46,7 @@ export function PosterPage() {
             <QrImage text={storeLink(data.qrCode)} size={312} label={`QR code of ${data.name}`} />
           </div>
           <ol>
-            <li>Connect your phone to the store WiFi.</li>
+            <li>Connect your phone to the WiFi here.</li>
             <li>Open {window.location.host}, then press Time in or Time out.</li>
             <li>Scan this code and type your ID number.</li>
           </ol>

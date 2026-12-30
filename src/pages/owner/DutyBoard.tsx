@@ -39,7 +39,7 @@ export function DutyBoard({ board }: { board: Board }) {
           <p className="board-site">{site.name}</p>
           <div className="board-people">
             {site.people.length === 0 && (
-              <p className="muted">{site.wifiSet ? 'Nobody on duty' : 'Store WiFi not set yet'}</p>
+              <p className="muted">{site.wifiSet ? 'Nobody on duty' : 'WiFi not set yet'}</p>
             )}
             {site.people.map((person) => (
               <Link

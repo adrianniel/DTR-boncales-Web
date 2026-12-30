@@ -1,8 +1,8 @@
 # DTR Boncales Web
 
-The web app of the time in / time out (DTR) system for the Boncales businesses. Employees scan the QR code on the wall of the store and type their ID number. The owner sees who is on duty, checks requests, fixes records and sees what to pay.
+The web app of the time in / time out (DTR) system for the Boncales businesses. Employees scan the QR code on the wall at work and type their ID number. The owner sees who is on duty, checks requests, fixes records and sees what to pay.
 
-> **Status:** the screens are ready and tested on a computer. Not online yet, and not yet tried on real phones in a store.
+> **Status:** the screens are ready and tested on a computer. Not online yet, and not yet tried on real phones at work.
 
 ## Tech stack
 
@@ -24,7 +24,7 @@ npm run dev        # http://localhost:5176
 | `npm run lint` | ESLint |
 | `npm test` | Tests of the helpers for time, days, money and Excel files |
 
-The camera works only on `localhost` or over HTTPS. Time in and time out work only on the store WiFi, which the owner sets on the Businesses page.
+The camera works only on `localhost` or over HTTPS. Time in and time out work only on the work WiFi, which the owner sets on the Businesses page.
 
 ## Where things are
 

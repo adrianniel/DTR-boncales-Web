@@ -57,8 +57,8 @@ export function OnDutyPage() {
               <strong>
                 {site.name}: {site.manyRefused} tries refused today
               </strong>
-              If everyone there is on the store WiFi, its internet address changed. Go to the store
-              and press Set WiFi again.
+              If everyone there is on the WiFi, its internet address changed. Go there and press Set
+              WiFi again.
             </span>
             <Icon name="next" size={28} />
           </Link>

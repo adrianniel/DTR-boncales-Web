@@ -26,7 +26,7 @@ export function SitesPage() {
     <main className="owner-page">
       <PageHead
         title="Businesses"
-        sub="To set the WiFi, go to the store, connect to its WiFi, then press Set WiFi."
+        sub="To set the WiFi, go to the business, connect to its WiFi, then press Set WiFi."
       >
         {!open && (
           <button type="button" className="button plain" onClick={() => setOpen(true)}>

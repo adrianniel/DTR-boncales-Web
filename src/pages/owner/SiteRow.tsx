@@ -23,7 +23,7 @@ export function SiteRow({ site, onChanged }: { site: Site; onChanged: () => void
         </span>
         <span className={`wifi-line ${site.wifiSet ? 'muted' : 'alert-text'}`}>
           <Icon name="wifi" size={20} weight={2.4} />
-          {site.wifiSet ? 'Store WiFi set' : 'Store WiFi not set, no one can time in here yet'}
+          {site.wifiSet ? 'WiFi set' : 'WiFi not set, no one can time in here yet'}
         </span>
       </div>
       <div className="row-actions">

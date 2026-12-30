@@ -53,7 +53,7 @@ export function IdNumberStep({
         </p>
         <p className="fact-line muted" style={{ marginTop: 4 }}>
           <Icon name="wifi" size={20} color="var(--teal)" weight={2.4} />
-          Store WiFi connected
+          WiFi connected
         </p>
         <h1 style={{ marginTop: 14, fontSize: 36 }}>Type your ID number</h1>
         <div className="id-area">

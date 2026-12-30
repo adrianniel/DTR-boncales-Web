@@ -67,7 +67,7 @@ export function PunchPage({ action }: { action: Action }) {
     (text: string) => {
       const code = codeFromScan(text);
       if (!code) {
-        setProblem('This QR code is not from one of our stores.');
+        setProblem('This QR code is not from one of our businesses.');
         return;
       }
       qrCode.current = code;
