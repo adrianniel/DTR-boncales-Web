@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { codeFromScan } from '../../lib/storeCode';
 import { ApiClientError, apiRequest } from '../../services/apiClient';
 import type { Action, PunchResult } from '../../types/attendance';
-import { errorText } from '../../ui/Message';
+import { errorText } from '../../lib/errorText';
 import { IdNumberStep } from './IdNumberStep';
 import { ScanStep } from './ScanStep';
 import { TimedInResult } from './TimedInResult';

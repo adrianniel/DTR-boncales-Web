@@ -6,7 +6,8 @@ import { apiRequest } from '../../services/apiClient';
 import type { Account } from '../../types/account';
 import { Field } from '../../ui/Field';
 import { Icon } from '../../ui/Icon';
-import { ErrorMessage, errorText } from '../../ui/Message';
+import { ErrorMessage } from '../../ui/Message';
+import { errorText } from '../../lib/errorText';
 
 /** For employees who want to see their hours, and for the owner. */
 export function LogInPage() {

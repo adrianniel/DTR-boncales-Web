@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiRequest } from '../services/apiClient';
-import { errorText } from '../ui/Message';
+import { errorText } from './errorText';
 
 type Loaded<T> = { path: string; data: T | null; error: string };
 

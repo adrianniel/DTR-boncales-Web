@@ -7,7 +7,8 @@ import type { AskPrefill } from '../../types/attendance';
 import { REASONS, type Reason } from '../../types/request';
 import { Field } from '../../ui/Field';
 import { Icon } from '../../ui/Icon';
-import { ErrorMessage, errorText } from '../../ui/Message';
+import { ErrorMessage } from '../../ui/Message';
+import { errorText } from '../../lib/errorText';
 import { RequestSent, type Sent } from './RequestSent';
 
 /** "Ask to fix my time". Works anywhere, for any day; the owner decides. */

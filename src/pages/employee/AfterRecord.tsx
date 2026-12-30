@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { apiRequest } from '../../services/apiClient';
 import { Icon } from '../../ui/Icon';
-import { errorText } from '../../ui/Message';
+import { errorText } from '../../lib/errorText';
 
 const firstName = (name: string) => name.split(' ')[0];
 

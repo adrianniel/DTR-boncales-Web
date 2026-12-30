@@ -6,6 +6,3 @@ export function ErrorMessage({ text }: { text: string }) {
     </p>
   ) : null;
 }
-
-export const errorText = (reason: unknown) =>
-  reason instanceof Error ? reason.message : 'That did not work. Try again.';
