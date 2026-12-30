@@ -54,7 +54,7 @@ export function PaydayPage() {
       {data && people.length === 0 && <p>No employees yet. Add them on the Employees page.</p>}
       {people.length > 0 && (
         <div className="table-scroll">
-          <table className="table" style={{ minWidth: 860 }}>
+          <table className="table stacks">
             <thead>
               <tr>
                 <th>Employee</th>
@@ -88,8 +88,8 @@ export function PaydayPage() {
                     </td>
                   ) : (
                     <>
-                      <td>{person.since && monthDay(person.since)}</td>
-                      <td>{person.days}</td>
+                      <td className="not-on-phone">{person.since && monthDay(person.since)}</td>
+                      <td className="not-on-phone">{person.days}</td>
                       <td>
                         {hoursText(person.minutes)}
                         {person.overtimeMinutes > 0 && (

@@ -153,3 +153,45 @@
 .sums .to-pay dd {
   font-size: 30px;
 }
+
+/* On a phone each row becomes two lines, so the amount and the button are always in view. */
+@media (max-width: 760px) {
+  .stacks,
+  .stacks tbody {
+    display: block;
+  }
+
+  .stacks thead,
+  .stacks .not-on-phone,
+  .stacks td:empty {
+    display: none;
+  }
+
+  .stacks tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stacks tr.total {
+    border-top: 2px solid var(--ink);
+  }
+
+  .stacks td,
+  .stacks .total td {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .stacks td.big {
+    grid-row: 1;
+  }
+
+  .stacks td.big:not(:first-child) {
+    grid-column: 2;
+  }
+}
