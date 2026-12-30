@@ -354,3 +354,19 @@ a.notice:hover strong {
 .change-form .button {
   min-height: 54px;
 }
+
+.id-number {
+  color: var(--ink);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+
+.row-name .wifi-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wifi-line.muted svg {
+  color: var(--teal);
+}
