@@ -335,3 +335,22 @@ a.notice:hover strong {
     margin-left: 0 !important;
   }
 }
+
+.change-form {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--ground);
+}
+
+.change-form .field {
+  flex: 1 1 150px;
+}
+
+.change-form .button {
+  min-height: 54px;
+}
