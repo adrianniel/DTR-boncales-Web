@@ -14,6 +14,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/red-hat-display": "^6.0.1",
     "qr-scanner": "^1.4.2",
     "qrcode-generator": "^2.0.4",
     "react": "^19.1.1",
