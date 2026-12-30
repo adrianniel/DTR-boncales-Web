@@ -101,3 +101,47 @@
   background: var(--alert-tint);
   font-weight: 700;
 }
+
+.pay-up-to {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paid-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.sums {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.sums > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sums dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.sums .to-pay {
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.sums .to-pay dd {
+  font-size: 30px;
+}
